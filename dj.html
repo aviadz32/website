@@ -10,10 +10,9 @@
         
         body {
             font-family: 'Poppins', sans-serif;
-            margin-top: 20px;
             background-color: white;
             margin: 0;
-            padding: 20px;
+            padding: 20px 20px 70px 20px; /* Extra bottom padding so fixed social bar doesn't overlap content */
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -21,7 +20,7 @@
         }
 
         a {
-            color: black; /* Make links black */
+            color: black;
             text-decoration: underline;
         }
 
@@ -68,98 +67,114 @@
             height: 40px;
         }
 
-        /* wrapper to control desktop width of Mixcloud embed */
-        .mixcloud-wrapper {
+        /* Wrapper to control desktop width of embeds */
+        .mixcloud-wrapper,
+        .video-wrapper {
             width: 100%;
             max-width: 800px; /* matches bio text width */
+            margin-bottom: 24px;
+        }
+
+        /* Responsive 16:9 container for YouTube */
+        .video-wrapper {
+            aspect-ratio: 16 / 9;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 6px;
         }
 
         iframe {
             width: 100%;
             border: none;
         }
-        #langToggle {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    background: black;
-    color: white;
-    border: none;
-    padding: 8px 12px;
-    cursor: pointer;
-    font-size: 14px;
-    border-radius: 6px;
-}
-#langSwitcher {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    font-size: 14px;
-}
 
-#langSwitcher button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-weight: 400;
-    padding: 2px 4px;
-}
+        #langSwitcher {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
 
-#langSwitcher button.active {
-    font-weight: 600;
-    text-decoration: underline;
-}
+        #langSwitcher button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 400;
+            padding: 2px 4px;
+        }
+
+        #langSwitcher button.active {
+            font-weight: 600;
+            text-decoration: underline;
+        }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
-  <div id="langSwitcher">
-    <button id="btnEN">EN</button>
-    <span>|</span>
-    <button id="btnPT">PT</button>
-</div>
+    <div id="langSwitcher">
+        <button id="btnEN">EN</button>
+        <span>|</span>
+        <button id="btnPT">PT</button>
+    </div>
 
-    
-   <div id="bio" class="bio">
-    <img src="images/dj.jpg" alt="Aviad Zinemanas">
+    <div id="bio" class="bio">
+        <img src="images/dj.jpg" alt="Aviad Zinemanas">
 
-    <p>
-        <span class="en">
-            <br><b>Aviad Zinemanas</b> is a vinyl-driven DJ whose sets travel across continents. Known for weaving global rhythms into a seamless musical narrative, he blends everything from Colombian cumbia and Japanese city pop to obscure disco and other rare international cuts discovered through his travels. His selections balance deep-crate discoveries with dance-floor intuition.
-        </span>
-        <span class="pt" style="display:none;">
-            <br><b>Aviad Zinemanas</b> é um DJ focado em vinil cujos sets atravessam continentes. Conhecido por costurar ritmos globais em uma narrativa musical fluida, ele mistura desde cumbia colombiana e city pop japonesa até disco obscuro e outras raridades internacionais descobertas em suas viagens. Suas seleções equilibram preciosidades de garimpo com sensibilidade de pista.
-        </span>
-    </p>
+        <p>
+            <span class="en">
+                <br><b>Aviad Zinemanas</b> is a vinyl-driven DJ whose sets travel across continents. Known for weaving global rhythms into a seamless musical narrative, he blends everything from Colombian cumbia and Japanese city pop to obscure disco and other rare international cuts discovered through his travels. His selections balance deep-crate discoveries with dance-floor intuition.
+            </span>
+            <span class="pt" style="display:none;">
+                <br><b>Aviad Zinemanas</b> é um DJ focado em vinil cujos sets atravessam continentes. Conhecido por costurar ritmos globais em uma narrativa musical fluida, ele mistura desde cumbia colombiana e city pop japonesa até disco obscuro e outras raridades internacionais descobertas em suas viagens. Suas seleções equilibram preciosidades de garimpo com sensibilidade de pista.
+            </span>
+        </p>
 
-    <p>
-        <span class="en">
-            Drawing from years of experience as a musician and producer, Aviad approaches every set with an ear for mood and texture. His background in composition adds a cinematic quality to his mixes, allowing him to move fluidly between genres while maintaining a distinctive sonic identity.
-        </span>
-        <span class="pt" style="display:none;">
-            Com anos de experiência como músico e produtor, Aviad aborda cada set com atenção ao clima e à textura. Sua formação em composição traz uma qualidade cinematográfica às suas mixagens, permitindo transitar com fluidez entre gêneros enquanto mantém uma identidade sonora marcante.
-        </span>
-    </p>
+        <p>
+            <span class="en">
+                Drawing from years of experience as a musician and producer, Aviad approaches every set with an ear for mood and texture. His background in composition adds a cinematic quality to his mixes, allowing him to move fluidly between genres while maintaining a distinctive sonic identity.
+            </span>
+            <span class="pt" style="display:none;">
+                Com anos de experiência como músico e produtor, Aviad aborda cada set com atenção ao clima e à textura. Sua formação em composição traz uma qualidade cinematográfica às suas mixagens, permitindo transitar com fluidez entre gêneros enquanto mantém uma identidade sonora marcante.
+            </span>
+        </p>
 
-    <p>
-        <a href="https://drive.google.com/drive/folders/1hvfdvWmgknBOyTx9rgZjTpHaVfSlwDO4?usp=drive_link">
-            <span class="en">PR Pictures</span>
-            <span class="pt" style="display:none;">Fotos para imprensa</span>
-        </a>
-    </p>
+        <p>
+            <a href="https://drive.google.com/drive/folders/1hvfdvWmgknBOyTx9rgZjTpHaVfSlwDO4?usp=drive_link">
+                <span class="en">PR Pictures</span>
+                <span class="pt" style="display:none;">Fotos para imprensa</span>
+            </a>
+        </p>
 
-    <p>
-        <b>
-            <span class="en">Example Set:</span>
-            <span class="pt" style="display:none;">Set de exemplo:</span>
-        </b>
-    </p>
-</div>
+        <p>
+            <b>
+                <span class="en">Example Set:</span>
+                <span class="pt" style="display:none;">Set de exemplo:</span>
+            </b>
+        </p>
+    </div>
 
     <div class="mixcloud-wrapper">
-        <iframe height="400" src="https://player-widget.mixcloud.com/widget/iframe/?light=1&autoplay=1&feed=%2Faviad-zinemanas%2Fbalan%25C3%25A7o%2F"" allow="encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share;"></iframe><br><br>
+        <iframe height="400" src="https://player-widget.mixcloud.com/widget/iframe/?light=1&autoplay=1&feed=%2Faviad-zinemanas%2Fbalan%25C3%25A7o%2F" allow="encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share;"></iframe>
     </div>
-<!-- SOCIAL -->
+
+    <div class="video-wrapper">
+        <iframe 
+            src="https://www.youtube.com/embed/PkjrIHvlSGw" 
+            title="YouTube video player" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <!-- SOCIAL -->
     <div class="social-links">
         <a href="https://www.instagram.com/aviad.zinemanas/" target="_blank"><i class="fab fa-instagram"></i></a>
         <a href="https://www.youtube.com/@AviadZinemanas" target="_blank"><i class="fab fa-youtube"></i></a>
@@ -168,57 +183,57 @@
         <a href="https://open.spotify.com/artist/6BhCcNhioIJmU7LUEL5C0j?si=3K0lznEZSqSwqZMv8Yqr8g" target="_blank"><i class="fab fa-spotify"></i></a>
     </div>
 
-   <script>
-let currentLang = "en";
+    <script>
+        let currentLang = "en";
 
-function setLanguage(lang) {
-    const en = document.querySelectorAll(".en");
-    const pt = document.querySelectorAll(".pt");
+        function setLanguage(lang) {
+            const en = document.querySelectorAll(".en");
+            const pt = document.querySelectorAll(".pt");
 
-    const btnEN = document.getElementById("btnEN");
-    const btnPT = document.getElementById("btnPT");
+            const btnEN = document.getElementById("btnEN");
+            const btnPT = document.getElementById("btnPT");
 
-    if (lang === "pt") {
-        en.forEach(el => el.style.display = "none");
-        pt.forEach(el => el.style.display = "inline");
+            if (lang === "pt") {
+                en.forEach(el => el.style.display = "none");
+                pt.forEach(el => el.style.display = "inline");
 
-        btnPT.classList.add("active");
-        btnEN.classList.remove("active");
+                btnPT.classList.add("active");
+                btnEN.classList.remove("active");
 
-        currentLang = "pt";
-    } else {
-        en.forEach(el => el.style.display = "inline");
-        pt.forEach(el => el.style.display = "none");
+                currentLang = "pt";
+            } else {
+                en.forEach(el => el.style.display = "inline");
+                pt.forEach(el => el.style.display = "none");
 
-        btnEN.classList.add("active");
-        btnPT.classList.remove("active");
+                btnEN.classList.add("active");
+                btnPT.classList.remove("active");
 
-        currentLang = "en";
-    }
+                currentLang = "en";
+            }
 
-    localStorage.setItem("lang", lang);
-}
+            localStorage.setItem("lang", lang);
+        }
 
-// Load language
-document.addEventListener("DOMContentLoaded", () => {
-    const savedLang = localStorage.getItem("lang");
+        // Load language
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem("lang");
 
-    if (savedLang) {
-        setLanguage(savedLang);
-    } else {
-        const browserLang = navigator.language || navigator.userLanguage;
-        setLanguage(browserLang.toLowerCase().startsWith("pt") ? "pt" : "en");
-    }
-});
+            if (savedLang) {
+                setLanguage(savedLang);
+            } else {
+                const browserLang = navigator.language || navigator.userLanguage;
+                setLanguage(browserLang.toLowerCase().startsWith("pt") ? "pt" : "en");
+            }
+        });
 
-// Button clicks
-document.getElementById("btnEN").addEventListener("click", () => {
-    setLanguage("en");
-});
+        // Button clicks
+        document.getElementById("btnEN").addEventListener("click", () => {
+            setLanguage("en");
+        });
 
-document.getElementById("btnPT").addEventListener("click", () => {
-    setLanguage("pt");
-});
-</script>
+        document.getElementById("btnPT").addEventListener("click", () => {
+            setLanguage("pt");
+        });
+    </script>
 </body>
 </html>
